@@ -8,9 +8,11 @@
   --marble: #d9822b;
   --marble-hi: #ffd29a;
   --accent: #2f7d6d;
+  --on-accent: #fff;
   --danger: #b03a2e;
   --btn-bg: #fffaf2;
   --btn-border: #d8cbb8;
+  --tonal: #e9dfcd;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -24,6 +26,8 @@
     --btn-bg: #2a2521;
     --btn-border: #4a4038;
     --accent: #5cc2ab;
+    --on-accent: #10201c;
+    --tonal: #3d3530;
   }
 }
 
@@ -176,7 +180,7 @@ h1 {
 }
 
 .message {
-  min-height: 1.5em;
+  min-height: 3em; /* fixed height like the app, so the buttons don't jump */
   margin: 0;
   text-align: center;
   font-weight: 500;
@@ -203,7 +207,7 @@ button:not(.cell) {
   padding: 10px 20px;
   border-radius: 999px;
   border: 1px solid var(--btn-border);
-  background: var(--btn-bg);
+  background: transparent;
   color: var(--text);
   cursor: pointer;
 }
@@ -216,7 +220,12 @@ button:not(.cell):disabled {
 button.primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
+}
+
+button.tonal {
+  background: var(--tonal);
+  border-color: transparent;
 }
 
 .rules {
@@ -236,13 +245,10 @@ button.primary {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cell::after,
-  .board.demo .cell {
-  cursor: default;
-}
-
-.cell.shake {
+  .cell::after {
     transition: none;
+  }
+  .cell.shake {
     animation: none;
   }
 }

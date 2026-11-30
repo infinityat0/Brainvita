@@ -68,7 +68,7 @@ function render() {
       btn.disabled = v === OFF;
       btn.setAttribute(
         "aria-label",
-        `Row ${r + 1}, column ${c + 1}: ${v === PEG ? "marble" : "empty"}${isSel ? ", selected" : ""}`,
+        `Row ${r + 1}, column ${c + 1}: ${v === PEG ? "marble" : "empty"}${isSel ? ", selected" : ""}${isTarget(r, c) ? ", can jump here" : ""}`,
       );
     }
   }
