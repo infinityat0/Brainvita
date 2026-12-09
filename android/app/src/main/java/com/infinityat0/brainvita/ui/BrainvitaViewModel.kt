@@ -57,6 +57,12 @@ class BrainvitaViewModel(app: Application) : AndroidViewModel(app) {
 
     private var demoJob: Job? = null
 
+    /** Hidden until "How to play" has been tapped [SECRET_TAPS] times (matches the web). */
+    var watchUnlocked by mutableStateOf(false)
+        private set
+
+    private var secretTaps = 0
+
     val moves: Int get() = history.size
 
     val marbles: Int by derivedStateOf { countPegs(board) }
@@ -152,6 +158,16 @@ class BrainvitaViewModel(app: Application) : AndroidViewModel(app) {
         stored = Message("New game. Pick a marble.")
     }
 
+    /** Counts taps on "How to play"; the 8th reveals Watch perfect game. */
+    fun onHowToPlayTapped() {
+        if (watchUnlocked) return
+        secretTaps++
+        if (secretTaps >= SECRET_TAPS) {
+            watchUnlocked = true
+            stored = Message("You found it: Watch perfect game.")
+        }
+    }
+
     fun toggleDemo() {
         if (demoActive) stopDemo("Stopped. Carry on from here, or press New game.") else startDemo()
     }
@@ -199,5 +215,6 @@ class BrainvitaViewModel(app: Application) : AndroidViewModel(app) {
 
     private companion object {
         const val DEMO_STEP_MS = 650L
+        const val SECRET_TAPS = 8
     }
 }

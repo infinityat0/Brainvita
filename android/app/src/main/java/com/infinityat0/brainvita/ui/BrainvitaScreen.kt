@@ -105,10 +105,17 @@ fun BrainvitaScreen(vm: BrainvitaViewModel = viewModel()) {
                 OutlinedButton(onClick = vm::undo, enabled = vm.canUndo) { Text("Undo") }
                 Button(onClick = vm::newGame) { Text("New game") }
             }
-            FilledTonalButton(onClick = vm::toggleDemo) {
-                Text(if (vm.demoActive) "Stop" else "Watch perfect game")
+            if (vm.watchUnlocked) {
+                FilledTonalButton(onClick = vm::toggleDemo) {
+                    Text(if (vm.demoActive) "Stop" else "Watch perfect game")
+                }
             }
-            TextButton(onClick = { showRules = true }) { Text("How to play") }
+            TextButton(
+                onClick = {
+                    vm.onHowToPlayTapped()
+                    showRules = true
+                },
+            ) { Text("How to play") }
         }
     }
 
@@ -272,7 +279,6 @@ private fun RulesDialog(onDismiss: () -> Unit) {
                     "Tap a marble, then tap an empty hole two spaces away to jump over the marble between them.",
                     "The jumped marble is removed. Jumps go up, down, left or right, never diagonally.",
                     "You win when only one marble remains; finishing in the centre is a perfect game.",
-                    "Stuck? Press Watch perfect game to see the computer solve it in 31 moves, then use Undo to step back through the solution.",
                 ).forEach { Text("• $it") }
             }
         },

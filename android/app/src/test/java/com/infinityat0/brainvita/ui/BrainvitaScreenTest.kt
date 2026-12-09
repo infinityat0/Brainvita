@@ -64,6 +64,24 @@ class BrainvitaScreenTest {
         snapshot("rules-dark")
     }
 
+    @Test
+    fun watchPerfectGameIsHiddenUntilHowToPlayIsTappedEightTimes() {
+        compose.setContent { BrainvitaTheme(dark = false) { BrainvitaScreen() } }
+        compose.onNodeWithText("Watch perfect game").assertDoesNotExist()
+
+        repeat(7) {
+            compose.onNodeWithText("How to play").performClick()
+            compose.onNodeWithText("Got it").performClick()
+        }
+        compose.onNodeWithText("Watch perfect game").assertDoesNotExist()
+
+        compose.onNodeWithText("How to play").performClick()
+        compose.onNodeWithText("Got it").performClick()
+        compose.onNodeWithText("Watch perfect game").assertExists()
+        compose.onNodeWithText("You found it: Watch perfect game.").assertExists()
+        snapshot("watch-unlocked")
+    }
+
     /** Draws the activity's window into a PNG (captureToImage() hangs under Robolectric). */
     private fun snapshot(name: String) {
         compose.waitForIdle()
