@@ -201,6 +201,10 @@ h1 {
   gap: 12px;
 }
 
+.controls[hidden] {
+  display: none;
+}
+
 button:not(.cell) {
   font: inherit;
   font-weight: 600;

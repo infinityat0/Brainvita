@@ -20,7 +20,11 @@ const undoBtn = document.getElementById("undo");
 const restartBtn = document.getElementById("restart");
 const watchBtn = document.getElementById("watch");
 
+const secretEl = document.getElementById("secret");
+const rulesSummary = document.querySelector(".rules summary");
+
 const DEMO_STEP_MS = 650;
+const SECRET_TAPS = 8; // taps on "How to play" that reveal Watch perfect game
 
 let history = []; // previous boards, for undo
 let board = createBoard();
@@ -243,6 +247,18 @@ function startDemo() {
 watchBtn.addEventListener("click", () => {
   if (demo) stopDemo("Stopped. Carry on from here, or press New game.");
   else startDemo();
+});
+
+// Easter egg: tapping "How to play" SECRET_TAPS times reveals the button.
+let secretTaps = 0;
+rulesSummary.addEventListener("click", () => {
+  if (!secretEl.hidden) return;
+  secretTaps++;
+  if (secretTaps >= SECRET_TAPS) {
+    secretEl.hidden = false;
+    message = { text: "You found it: Watch perfect game.", kind: "" };
+    render();
+  }
 });
 
 undoBtn.addEventListener("click", undo);

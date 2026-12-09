@@ -2,8 +2,7 @@
 
 Brainvita (English peg solitaire), as a web game and a native Android app.
 Jump a marble over a neighbour into an empty hole to remove it; win by
-leaving a single marble, ideally in the centre. Press **Watch perfect game**
-to see the computer solve it in 31 moves.
+leaving a single marble, ideally in the centre.
 
 ## Download for Android
 
